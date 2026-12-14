@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>For Sasa — A Small Apology</title>
+<style>
+:root{--bg:#09090d;--panel:#121218;--gold:#c8a96b;--muted:#aaa6a0;--white:#f5f1e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#29232a 0%,#0b0a0e 48%,#07070a 100%);color:var(--white);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+main{width:min(720px,92%);margin:auto;padding:42px 0 60px;text-align:center}
+.kicker{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+.line{height:1px;width:72px;background:var(--gold);margin:22px auto}
+h1{font-size:clamp(38px,8vw,68px);font-weight:400;line-height:1.05;margin:20px 0 12px}
+h1 em{color:var(--gold);font-weight:400}
+.sub{color:var(--muted);font:14px/1.8 Arial,sans-serif;max-width:470px;margin:0 auto}
+.panel{background:linear-gradient(145deg,rgba(30,29,35,.92),rgba(14,14,19,.95));border:1px solid rgba(200,169,107,.28);border-radius:18px;padding:30px 24px;margin:34px auto;box-shadow:0 24px 80px #0008}
+.seal{width:76px;height:76px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;color:var(--gold);font-size:28px}
+button{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:14px 23px;letter-spacing:.12em;text-transform:uppercase;font:11px Arial,sans-serif;cursor:pointer;transition:.2s;border-radius:3px}
+button:hover{background:var(--gold);color:#100f12}
+.hidden{display:none!important}
+.letter{text-align:left;font:15px/2 Arial,sans-serif;color:#ddd8cf;max-width:520px;margin:0 auto}
+.letter p{margin:0 0 17px}.signature{color:var(--gold);font-family:Georgia,serif;font-style:italic;font-size:21px;margin-top:25px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.small{font:12px/1.7 Arial,sans-serif;color:var(--muted)}
+.qrbox{margin-top:45px;border-top:1px solid #ffffff18;padding-top:28px}
+input{width:min(100%,480px);padding:13px;background:#111117;border:1px solid #554a3b;color:white;border-radius:4px;margin:10px 0;font:13px Arial,sans-serif}
+#qrcode{background:#fff;display:inline-block;padding:12px;margin:16px auto;border-radius:8px;min-width:0}
+#qrcode img,#qrcode canvas{display:block;max-width:100%}
+footer{margin-top:36px;color:#777;font:10px Arial,sans-serif;letter-spacing:.12em}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">A message, from the heart</div>
+  <div class="line"></div>
+  <h1>For <em>Sasa</em></h1>
+  <p class="sub">Ada sesuatu yang ingin kusampaikan. Tidak panjang, hanya sesuatu yang seharusnya kusampaikan dengan baik.</p>
+
+  <section class="panel" id="intro">
+    <div class="seal">✦</div>
+    <div class="kicker">A small apology</div>
+    <h2 style="font-weight:400;font-size:29px;margin:14px 0">Boleh aku bicara sebentar?</h2>
+    <p class="small">Tekan tombol di bawah untuk membuka pesanku.</p>
+    <button id="openBtn">Buka pesan</button>
+  </section>
+
+  <section class="panel hidden" id="message">
+    <div class="kicker" style="text-align:center">Untuk Sasa</div>
+    <div class="line"></div>
+    <div class="letter">
+      <p>Hai, Sasa.</p>
+      <p>Aku mau minta maaf atas sikap dan hal-hal yang mungkin sudah membuatmu tidak nyaman atau kecewa.</p>
+      <p>Aku sadar mungkin ada yang seharusnya bisa kusampaikan atau kulakukan dengan lebih baik. Aku tidak ingin mencari alasan. Aku hanya ingin mengakui kesalahanku dan meminta maaf dengan tulus.</p>
+      <p>Aku menghargai persahabatan kita. Kamu tidak harus langsung membalas atau memaafkanku sekarang. Aku akan menghargai waktumu.</p>
+      <p>Terima kasih sudah mau membaca pesanku.</p>
+      <div class="signature">— Dari seorang teman</div>
+    </div>
+    <div class="actions"><button id="backBtn">Kembali</button></div>
+  </section>
+
+  <section class="qrbox">
+    <div class="kicker">Share this message</div>
+    <h2 style="font-weight:400">Buat QR Code website</h2>
+    <p class="small">Setelah website dipublikasikan, tempel tautan publiknya di sini untuk membuat QR Code yang bisa dipindai Sasa.</p>
+    <input id="siteUrl" type="url" placeholder="https://nama-kamu.github.io/apology-untuk-sasa/" aria-label="Tautan website publik">
+    <div><button id="makeQr">Buat QR Code</button></div>
+    <div id="qrcode" class="hidden"></div>
+    <div id="qrHint" class="small">QR Code akan muncul setelah tautan publik dimasukkan.</div>
+    <div class="actions hidden" id="qrActions"><button id="downloadQr">Unduh QR Code</button></div>
+  </section>
+  <footer>MADE WITH SINCERITY · NO PRESSURE, JUST AN APOLOGY</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const intro=document.getElementById('intro'), message=document.getElementById('message');
+document.getElementById('openBtn').addEventListener('click',()=>{intro.classList.add('hidden');message.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('backBtn').addEventListener('click',()=>{message.classList.add('hidden');intro.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+let qr;
+document.getElementById('makeQr').addEventListener('click',()=>{
+  const url=document.getElementById('siteUrl').value.trim();
+  const hint=document.getElementById('qrHint'), box=document.getElementById('qrcode');
+  if(!/^https?:\/\/.+/i.test(url)){hint.textContent='Masukkan tautan website publik yang diawali https://';return;}
+  if(typeof QRCode==='undefined'){hint.textContent='QR generator belum termuat. Periksa koneksi internet lalu coba lagi.';return;}
+  box.innerHTML='';box.classList.remove('hidden');
+  qr=new QRCode(box,{text:url,width:220,height:220,colorDark:'#09090d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  hint.textContent='QR Code siap. Coba pindai dengan kamera ponsel sebelum dibagikan.';
+  document.getElementById('qrActions').classList.remove('hidden');
+});
+document.getElementById('downloadQr').addEventListener('click',()=>{
+  const box=document.getElementById('qrcode');
+  const canvas=box.querySelector('canvas');
+  const img=box.querySelector('img');
+  const data=canvas?canvas.toDataURL('image/png'):img?.src;
+  if(!data)return;
+  const a=document.createElement('a');a.href=data;a.download='QR-For-Sasa.png';a.click();
+});
+</script>
+</body>
+</html>
